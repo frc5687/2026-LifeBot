@@ -282,3 +282,19 @@ void CTREElevatorIO::SetVoltage(units::volt_t voltage) {
   m_rightMotor.SetControl(m_rightVoltage.WithOutput(voltage));
   m_leftMotor.SetControl(m_leftVoltage.WithOutput(voltage));
 }
+
+
+bool CTREElevatorIO::AtSetpoint(){
+ if(m_leftMotorPositionSignal.GetValue() *
+    ElevatorConstants::kCircumference /
+    ElevatorConstants::kGearRatio / 1_tr;
+    + m_rightMotorPositionSignal.GetValue()*
+    ElevatorConstants::kCircumference /
+    ElevatorConstants::kGearRatio / 1_tr / 2
+     < ElevatorConstants::kPositionTolorance){
+  return true;
+ }
+ else{
+  return false;
+ }
+}

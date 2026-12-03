@@ -21,15 +21,15 @@
 RobotContainer::RobotContainer() {
 
 
-    // if (frc::RobotBase::IsSimulation()) {
+    if (frc::RobotBase::IsSimulation()) {
       auto elevatorIO = std::make_unique<SimElevatorIO>();
       m_elevator = std::make_unique<ElevatorSubsystem>(std::move(elevatorIO));
-    // } else {
-    //   auto elevatorIO = std::make_unique<CTREElevatorIO>(
-    //       HardwareMap::CAN::TalonFX::LeftElevator,
-    //       HardwareMap::CAN::TalonFX::RightElevator);
-    //   m_elevator = std::make_unique<ElevatorSubsystem>(std::move(elevatorIO));
-    // }
+    } else {
+      auto elevatorIO = std::make_unique<CTREElevatorIO>(
+          HardwareMap::CAN::TalonFX::ElevatorMotorLeft,
+          HardwareMap::CAN::TalonFX::ElevatorMotorRight);
+      m_elevator = std::make_unique<ElevatorSubsystem>(std::move(elevatorIO));
+    }
     ConfigureBindings();
 
 }

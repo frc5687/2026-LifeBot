@@ -49,6 +49,7 @@ class CTREElevatorIO : public ElevatorIO {
   void UpdateInputs(ElevatorIOInputs& inputs) override;
   void SetHeight(units::meter_t desiredHeight) override;
   void SetVoltage(units::volt_t voltage) override;
+  bool AtSetpoint();
 
  private:
   ctre::phoenix6::hardware::TalonFX m_leftMotor;

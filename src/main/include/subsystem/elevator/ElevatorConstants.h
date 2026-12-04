@@ -20,9 +20,9 @@ inline constexpr auto kCircumference =
 
 inline constexpr units::kilogram_t kMass = 2.5_kg;
 
-inline constexpr units::meter_t kMaxHeight = 1.8796_m;
-inline constexpr units::meter_t kMinHeight = .254_m;
-inline constexpr units::meter_t kPositionTolorance = .01_m;
+inline constexpr units::meter_t kMaxHeight = 1.23_m;
+inline constexpr units::meter_t kMinHeight = 0.0_m;
+inline constexpr units::meter_t kPositionTolorance = 0.01_m;
 
 // -------------------- Motor / sensor directions --------------------
 // Verify each direction with the elevator safely supported and motor output
@@ -35,9 +35,9 @@ inline constexpr bool kRightEncoderCounterClockwisePositive = true;  // TODO
 // -------------------- Motion Magic / PID --------------------
 // Talon FX position units are mechanism rotations after applying the ratio above.
 // Start with conservative values and tune under your team's controls lead.
-inline constexpr double kP = 0.001;  // TODO: tune
-inline constexpr double kI = 0.001;  // Usually start at 0
-inline constexpr double kD = 0.001;  // TODO: tune
+inline constexpr double kP = 5.00;  // TODO: tune
+inline constexpr double kI = 0.00;  // Usually start at 0
+inline constexpr double kD = 0.00;  // TODO: tune
 
 // Mechanism rotations per second and mechanism rotations per second squared.
 inline constexpr units::meters_per_second_t kMaxVelocity =
@@ -46,5 +46,11 @@ inline constexpr units::meters_per_second_squared_t kMaxAcceleration = .5_mps_sq
 
 
 
+inline constexpr units::turns_per_second_t kMotionMagicMaxVelo =  ElevatorConstants::kMaxVelocity / ElevatorConstants::kDrumRadius *
+      ElevatorConstants::kGearRatio * 1_tr;
+    
+    
+inline constexpr units::turns_per_second_squared_t kMotionMagicAccel = ElevatorConstants::kMaxAcceleration / ElevatorConstants::kDrumRadius *
+      ElevatorConstants::kGearRatio * 1_tr;
 
 }  // namespace ElevatorConstants

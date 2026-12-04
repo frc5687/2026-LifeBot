@@ -3,12 +3,14 @@
 #include <utility>
 
 #include "subsystem/elevator/ElevatorConstants.h"
+#include <iostream>
 
 ElevatorSubsystem::ElevatorSubsystem(std::unique_ptr<ElevatorIO> io)
     : LoggedSubsystem("Elevator"), m_io{std::move(io)} {}
 
 void ElevatorSubsystem::SetElevatorHeight(units::meter_t height) {
-  m_io->SetHeight(height);
+  m_desiredPostion = height;
+  m_io->SetHeight(m_desiredPostion);
 }
 
 void ElevatorSubsystem::SetVoltage(units::volt_t voltage){
@@ -30,5 +32,5 @@ void ElevatorSubsystem::UpdateInputs() {
 void ElevatorSubsystem::LogTelemetry() {
   Log("ElevatorHeight", m_inputs.elevatorHeight.value());
   Log("ElevatorVelocity", m_inputs.elevatorVelocity.value());
-  Log("ElevatorDesiredHeight", m_inputs.desiredElevatorHeight.value());
+  Log("ElevatorDesiredHeight", m_desiredPostion.value());
 }

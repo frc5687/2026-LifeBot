@@ -21,13 +21,13 @@
 //  private:
 //   bool ConfigureHardware();
 
-//   ctre::phoenix6::hardware::TalonFX m_leftMotor;
-//   ctre::phoenix6::hardware::TalonFX m_rightMotor;
-//   ctre::phoenix6::hardware::CANcoder m_leftEncoder;
-//   ctre::phoenix6::hardware::CANcoder m_rightEncoder;
+//   ctre::phoenix6::hardware::TalonFX m_leader;
+//   ctre::phoenix6::hardware::TalonFX m_follower;
+//   ctre::phoenix6::hardware::CANcoder m_leaderEncoder;
+//   ctre::phoenix6::hardware::CANcoder m_followerEncoder;
 
-//   ctre::phoenix6::controls::MotionMagicVoltage m_leftMotionRequest{0_tr};
-//   ctre::phoenix6::controls::MotionMagicVoltage m_rightMotionRequest{0_tr};
+//   ctre::phoenix6::controls::MotionMagicVoltage m_leaderMotionRequest{0_tr};
+//   ctre::phoenix6::controls::MotionMagicVoltage m_followerMotionRequest{0_tr};
 
 //   bool m_configured{false};
 // };
@@ -52,32 +52,31 @@ class CTREElevatorIO : public ElevatorIO {
   bool AtSetpoint();
 
  private:
-  ctre::phoenix6::hardware::TalonFX m_leftMotor;
-  ctre::phoenix6::hardware::TalonFX m_rightMotor;
+  ctre::phoenix6::hardware::TalonFX m_leader;
+  ctre::phoenix6::hardware::TalonFX m_follower;
 
   // Remember that CTRE singals are OWNED by the motor, so we just get a
   // reference to that signal
-  ctre::phoenix6::StatusSignal<units::turn_t>& m_leftMotorPositionSignal;
-  ctre::phoenix6::StatusSignal<units::turns_per_second_t>&
-      m_leftMotorVelocitySignal;
-  ctre::phoenix6::StatusSignal<units::ampere_t>& m_leftCurrentSignal;
+  ctre::phoenix6::StatusSignal<units::turn_t>& m_leaderPositionSignal;
+  ctre::phoenix6::StatusSignal<units::turns_per_second_t>& m_leaderVelocitySignal;
+  ctre::phoenix6::StatusSignal<units::ampere_t>& m_leaderCurrentSignal;
 
-  ctre::phoenix6::StatusSignal<units::turn_t>& m_rightMotorPositionSignal;
+  ctre::phoenix6::StatusSignal<units::turn_t>& m_followerPositionSignal;
   ctre::phoenix6::StatusSignal<units::turns_per_second_t>&
-      m_rightMotorVelocitySignal;
-  ctre::phoenix6::StatusSignal<units::ampere_t>& m_rightCurrentSignal;
+      m_followerVelocitySignal;
+  ctre::phoenix6::StatusSignal<units::ampere_t>& m_followerCurrentSignal;
 
   std::array<ctre::phoenix6::BaseStatusSignal*, 6> m_batchSignals;
 
-  // ctre::phoenix6::controls::PositionVoltage m_leftController;
-  // ctre::phoenix6::controls::PositionVoltage m_rightController;
+  // ctre::phoenix6::controls::PositionVoltage m_leaderController;
+  // ctre::phoenix6::controls::PositionVoltage m_followerController;
 
-  ctre::phoenix6::controls::MotionMagicVoltage m_leftController;
-  ctre::phoenix6::controls::MotionMagicVoltage m_rightController;
+  ctre::phoenix6::controls::MotionMagicVoltage m_leaderController;
+  ctre::phoenix6::controls::MotionMagicVoltage m_followerController;
 
-  ctre::phoenix6::controls::VoltageOut m_leftVoltage;
-  ctre::phoenix6::controls::VoltageOut m_rightVoltage;
+  ctre::phoenix6::controls::VoltageOut m_leaderVoltage;
+  ctre::phoenix6::controls::VoltageOut m_followerVoltage;
 
-  ctre::phoenix6::configs::TalonFXConfiguration m_leftConfig{};
-  ctre::phoenix6::configs::TalonFXConfiguration m_rightConfig{};
+  ctre::phoenix6::configs::TalonFXConfiguration m_leaderConfig{};
+  ctre::phoenix6::configs::TalonFXConfiguration m_followerConfig{};
 };

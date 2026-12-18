@@ -15,17 +15,17 @@ inline constexpr std::string_view kIntake = "Intake";
 
 namespace CAN {
 namespace TalonFX {
-inline constexpr CANDevice FrontLeftDrive{5, Bus::kDriveTrain};
-inline constexpr CANDevice FrontLeftSteer{4, Bus::kDriveTrain};
+inline constexpr CANDevice FrontLeftDrive{0, Bus::kDriveTrain};
+inline constexpr CANDevice FrontLeftSteer{1, Bus::kDriveTrain};
 
-inline constexpr CANDevice FrontRightDrive{3, Bus::kDriveTrain};
-inline constexpr CANDevice FrontRightSteer{2, Bus::kDriveTrain};
+inline constexpr CANDevice FrontRightDrive{2, Bus::kDriveTrain};
+inline constexpr CANDevice FrontRightSteer{3, Bus::kDriveTrain};
 
-inline constexpr CANDevice BackLeftDrive{7, Bus::kDriveTrain};
-inline constexpr CANDevice BackLeftSteer{6, Bus::kDriveTrain};
+inline constexpr CANDevice BackLeftDrive{4, Bus::kDriveTrain};
+inline constexpr CANDevice BackLeftSteer{5, Bus::kDriveTrain};
 
-inline constexpr CANDevice BackRightDrive{1, Bus::kDriveTrain};
-inline constexpr CANDevice BackRightSteer{0, Bus::kDriveTrain};
+inline constexpr CANDevice BackRightDrive{6, Bus::kDriveTrain};
+inline constexpr CANDevice BackRightSteer{7, Bus::kDriveTrain};
 inline constexpr CANDevice Roller1Motor{0, Bus::kIntake};
 inline constexpr CANDevice Roller2Motor{1, Bus::kIntake};
 

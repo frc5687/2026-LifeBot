@@ -48,10 +48,10 @@ RobotContainer::RobotContainer()
  std::unique_ptr<DriveSubsystem> RobotContainer::CreateDrive() {
   // Module encoder offsets (tune these per robot)
   constexpr std::array<units::turn_t, 4> kEncoderOffsets{
-      -0.403076171875_tr,         // FL
-      0.2744140625_tr,            // FR
-      0.44921875_tr,                 // BL
-      -0.15185546875_tr          // BR
+      0.286376953125_tr,         // FL
+      0.322509765625_tr,           // FR
+      0.2685546875_tr,       // BL
+      0.119384765625_tr          // BR
   };
 
   if (frc::RobotBase::IsSimulation()) {

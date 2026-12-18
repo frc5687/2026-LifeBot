@@ -33,8 +33,8 @@ inline constexpr CANDevice Roller2Motor{1, Bus::kIntake};
 
 namespace CANCoder {
 inline constexpr CANDevice FrontLeftEncoder{2, Bus::kDriveTrain};
-inline constexpr CANDevice FrontRightEncoder{1, Bus::kDriveTrain};
-inline constexpr CANDevice BackLeftEncoder{3, Bus::kDriveTrain};
+inline constexpr CANDevice FrontRightEncoder{3, Bus::kDriveTrain};
+inline constexpr CANDevice BackLeftEncoder{1, Bus::kDriveTrain};
 inline constexpr CANDevice BackRightEncoder{0, Bus::kDriveTrain};
 } // namespace CANCoder
 
